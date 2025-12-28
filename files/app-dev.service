@@ -1,0 +1,17 @@
+[Unit]
+Description=Development App Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu
+ExecStart=/bin/bash -c 'while true; do echo "dev at $(date) on instance __INSTANCE_ID__"; sleep 10; done'
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=app-dev
+
+[Install]
+WantedBy=multi-user.target
